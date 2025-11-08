@@ -236,16 +236,6 @@ export function CustomPlanResultsScreen({ answers, onContinue }: CustomPlanResul
                   <div className="w-1.5 h-1.5 rounded-full bg-green-400"></div>
                   Blocking
                 </span>
-                <div className="flex gap-1">
-                  {routine.apps.map((app, i) => (
-                    <div
-                      key={i}
-                      className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-[10px] font-medium"
-                    >
-                      {app[0]}
-                    </div>
-                  ))}
-                </div>
               </div>
             </motion.div>
           ))}

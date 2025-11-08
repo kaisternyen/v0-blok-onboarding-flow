@@ -30,8 +30,8 @@ export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenPr
       {/* Content */}
       <div className="max-w-2xl mx-auto p-6 space-y-8">
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-primary flex items-center justify-center">
-            <span className="text-3xl font-bold text-primary-foreground">B</span>
+          <div className="w-16 h-16 mx-auto flex items-center justify-center">
+            <Image src="/logo-blok.svg" alt="Blok" width={64} height={64} />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
             {variant === "experiment" ? "Get Your Blok Card" : "Blok Membership"}
@@ -39,8 +39,8 @@ export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenPr
           <p className="text-lg text-muted-foreground">Take back control of your technology today.</p>
         </div>
 
-        <div className="relative w-full max-w-md mx-auto aspect-square">
-          <Image src="/premium-black-card-product-shot.jpg" alt="Blok Card" fill className="object-contain" />
+        <div className="relative w-full max-w-md mx-auto aspect-[4/3]">
+          <Image src="/membership-cover.png" alt="Blok Card" fill className="object-contain" />
         </div>
 
         {variant === "experiment" ? (
@@ -88,7 +88,7 @@ export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenPr
                   <div className="text-sm text-muted-foreground">Schedules, Analytics & More</div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-muted-foreground line-through">$99.99</span>
+                  <span className="text-muted-foreground line-through text-lg">$99.99</span>
                   <span className="text-xl font-bold text-foreground">$59.99</span>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 
 interface WelcomeScreenProps {
   onContinue: () => void
@@ -28,10 +29,10 @@ export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-2xl mx-auto text-center space-y-8">
         {/* Logo */}
         <div className="space-y-4">
-          <div className="w-24 h-24 mx-auto rounded-3xl bg-primary flex items-center justify-center">
-            <span className="text-5xl font-bold text-primary-foreground">B</span>
+          <div className="w-24 h-24 mx-auto flex items-center justify-center">
+            <Image src="/logo-blok.svg" alt="Blok" width={96} height={96} priority />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground text-balance leading-tight">
+          <h1 className="text-4xl font-bold text-foreground text-balance leading-tight md:text-4xl">
             The physical solution for digital distractions
           </h1>
         </div>

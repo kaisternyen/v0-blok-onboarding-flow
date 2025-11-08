@@ -25,14 +25,13 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
   const hoursSaved = dailyHours * 0.6 // 60% reduction
   const yearsSaved = Math.max(1, Math.round((hoursSaved / 24) * 75))
 
-  // Chart data showing progression over time
   const chartData = [
-    { day: "3 days", blue: 55, cyan: 20, orange: 15 },
-    { day: "5 days", blue: 45, cyan: 20, orange: 10 },
-    { day: "7 days", blue: 35, cyan: 15, orange: 10 },
-    { day: "10 days", blue: 30, cyan: 10, orange: 8 },
-    { day: "20 days", blue: 25, cyan: 10, orange: 6 },
-    { day: "30 days", blue: 20, cyan: 5, orange: 4 },
+    { day: "3 days", productive: 20, moderate: 15, distracting: 50 },
+    { day: "5 days", productive: 25, moderate: 20, distracting: 40 },
+    { day: "7 days", productive: 30, moderate: 15, distracting: 30 },
+    { day: "10 days", productive: 35, moderate: 15, distracting: 25 },
+    { day: "20 days", productive: 40, moderate: 10, distracting: 15 },
+    { day: "30 days", productive: 45, moderate: 8, distracting: 12 },
   ]
 
   useEffect(() => {
@@ -67,22 +66,32 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           <div className="bg-card/50 rounded-xl p-6 border border-border">
             <div className="flex items-end justify-around h-64 gap-3">
               {chartData.map((item, index) => {
-                const totalHeight = item.blue + item.cyan + item.orange
+                const totalHeight = item.productive + item.moderate + item.distracting
+                const maxTotal = 85 // approximate max for scaling
+
                 return (
                   <div key={item.day} className="flex flex-col items-center gap-2 flex-1">
                     <motion.div
                       initial={{ height: 0 }}
-                      animate={{ height: `${(totalHeight / 70) * 100}%` }}
+                      animate={{ height: `${(totalHeight / maxTotal) * 100}%` }}
                       transition={{ duration: 0.8, delay: index * 0.1 }}
-                      className="w-full rounded-t-lg overflow-hidden flex flex-col-reverse"
-                      style={{ maxHeight: "100%" }}
+                      className="w-full max-w-[50px] rounded-t-lg overflow-hidden flex flex-col-reverse"
                     >
-                      {/* Orange (bottom - distracting) */}
-                      <div className="bg-orange-500" style={{ height: `${(item.orange / totalHeight) * 100}%` }}></div>
-                      {/* Cyan (middle - moderate) */}
-                      <div className="bg-cyan-400" style={{ height: `${(item.cyan / totalHeight) * 100}%` }}></div>
-                      {/* Blue (top - productive) */}
-                      <div className="bg-blue-500" style={{ height: `${(item.blue / totalHeight) * 100}%` }}></div>
+                      {/* Bottom: Distracting (orange) */}
+                      <div
+                        className="bg-orange-500 w-full"
+                        style={{ height: `${(item.distracting / totalHeight) * 100}%` }}
+                      />
+                      {/* Middle: Moderate (cyan) */}
+                      <div
+                        className="bg-cyan-400 w-full"
+                        style={{ height: `${(item.moderate / totalHeight) * 100}%` }}
+                      />
+                      {/* Top: Productive (blue) */}
+                      <div
+                        className="bg-blue-500 w-full"
+                        style={{ height: `${(item.productive / totalHeight) * 100}%` }}
+                      />
                     </motion.div>
                     <motion.span
                       initial={{ opacity: 0 }}

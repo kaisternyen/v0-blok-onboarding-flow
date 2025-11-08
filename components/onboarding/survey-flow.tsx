@@ -56,7 +56,7 @@ const surveySteps = [
     id: "software_limits",
     title: "Software Has Limits",
     content: "Apps and settings are easy to bypass. Blok uses a physical solution that actually works.",
-    image: "/phone-with-lock-screen.jpg",
+    image: "/screen-limits-comparison.png",
   },
   {
     type: "question",

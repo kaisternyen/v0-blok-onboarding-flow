@@ -11,13 +11,13 @@ interface DailyPickupsChartScreenProps {
 
 const daysOfWeek = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const pickupsData = [
-  { without: 180, with: 45 },
-  { without: 165, with: 40 },
-  { without: 140, with: 35 },
-  { without: 155, with: 38 },
-  { without: 190, with: 50 },
-  { without: 210, with: 55 },
-  { without: 220, with: 60 },
+  { without: 180, with: 25 },
+  { without: 165, with: 23 },
+  { without: 140, with: 20 },
+  { without: 155, with: 22 },
+  { without: 190, with: 27 },
+  { without: 210, with: 29 },
+  { without: 220, with: 31 },
 ]
 
 export function DailyPickupsChartScreen({ onContinue }: DailyPickupsChartScreenProps) {
@@ -32,31 +32,33 @@ export function DailyPickupsChartScreen({ onContinue }: DailyPickupsChartScreenP
         </div>
 
         <Card className="p-8 bg-card/30 backdrop-blur border-border/50">
-          <div className="flex items-end justify-around gap-4 h-64 mb-6">
+          <div className="flex items-end justify-around gap-3 h-64 mb-6">
             {daysOfWeek.map((day, index) => {
               const data = pickupsData[index]
-              const withoutHeight = (data.without / maxValue) * 100
-              const withHeight = (data.with / maxValue) * 100
+              const withBlokHeight = (data.with / maxValue) * 100
+              const withoutBlokHeight = ((data.without - data.with) / maxValue) * 100
 
               return (
                 <div key={day} className="flex-1 flex flex-col items-center gap-3">
-                  <div className="flex-1 flex items-end w-full max-w-[60px]">
-                    <div className="w-full flex gap-1">
-                      {/* Without Blok bar */}
-                      <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: `${withoutHeight}%` }}
-                        transition={{ duration: 0.8, delay: index * 0.1 }}
-                        className="flex-1 bg-muted rounded-t-lg"
+                  <div className="flex-1 flex items-end w-full max-w-[50px]">
+                    {/* Stacked bar */}
+                    <motion.div
+                      initial={{ height: 0 }}
+                      animate={{ height: `${withBlokHeight + withoutBlokHeight}%` }}
+                      transition={{ duration: 0.8, delay: index * 0.1 }}
+                      className="w-full flex flex-col-reverse rounded-t-lg overflow-hidden"
+                    >
+                      {/* Bottom: With Blok (blue) */}
+                      <div
+                        className="bg-blue-500 w-full"
+                        style={{ height: `${(withBlokHeight / (withBlokHeight + withoutBlokHeight)) * 100}%` }}
                       />
-                      {/* With Blok bar */}
-                      <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: `${withHeight}%` }}
-                        transition={{ duration: 0.8, delay: index * 0.1 + 0.2 }}
-                        className="flex-1 bg-blue-500 rounded-t-lg"
+                      {/* Top: Without Blok (gray) */}
+                      <div
+                        className="bg-muted w-full"
+                        style={{ height: `${(withoutBlokHeight / (withBlokHeight + withoutBlokHeight)) * 100}%` }}
                       />
-                    </div>
+                    </motion.div>
                   </div>
                   <span className="text-sm font-medium text-foreground/80">{day}</span>
                 </div>
