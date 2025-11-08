@@ -30,15 +30,15 @@ export function ScreenTimeComparisonScreen({ onContinue }: ScreenTimeComparisonS
             <span>Screen Time</span>
           </div>
 
-          <div className="flex items-end justify-center gap-8 md:gap-16 h-80">
+          <div className="flex items-end justify-center gap-8 md:gap-16 h-64 pt-4">
             {/* Average American */}
             <div className="flex flex-col items-center gap-4">
-              <div className="flex-1 flex items-end">
+              <div className="flex items-end w-full" style={{ height: "240px" }}>
                 <motion.div
                   initial={{ height: 0 }}
-                  animate={{ height: isVisible ? "18rem" : 0 }}
+                  animate={{ height: isVisible ? "160px" : 0 }}
                   transition={{ duration: 1, ease: "easeOut" }}
-                  className="w-24 md:w-32 bg-gradient-to-b from-orange-500 to-orange-600 rounded-xl"
+                  className="w-20 md:w-24 bg-gradient-to-b from-orange-500 to-orange-600 rounded-[10px]"
                 />
               </div>
               <div className="space-y-2">
@@ -56,12 +56,12 @@ export function ScreenTimeComparisonScreen({ onContinue }: ScreenTimeComparisonS
 
             {/* Average Blok User */}
             <div className="flex flex-col items-center gap-4">
-              <div className="flex-1 flex items-end">
+              <div className="flex items-end w-full" style={{ height: "240px" }}>
                 <motion.div
                   initial={{ height: 0 }}
-                  animate={{ height: isVisible ? "8rem" : 0 }}
+                  animate={{ height: isVisible ? "40px" : 0 }}
                   transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-                  className="w-24 md:w-32 bg-gradient-to-b from-blue-500 to-blue-600 rounded-xl"
+                  className="w-20 md:w-24 bg-gradient-to-b from-blue-500 to-blue-600 rounded-[10px]"
                 />
               </div>
               <div className="space-y-2">

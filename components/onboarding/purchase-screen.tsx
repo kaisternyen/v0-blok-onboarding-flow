@@ -13,7 +13,14 @@ interface PurchaseScreenProps {
 
 export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenProps) {
   const handleShopifyRedirect = () => {
-    window.open("https://blok.so/products/blok-card", "_blank")
+    // A/B test product URLs
+    // Experiment: One-time purchase
+    // Control: Subscription
+    const productUrl = variant === "experiment" 
+      ? "https://blok.so/cart/44304860938380:1"
+      : "https://blok.so/cart/44536102879372:1,44378768375948:1"
+    
+    window.open(productUrl, "_blank")
   }
 
   return (

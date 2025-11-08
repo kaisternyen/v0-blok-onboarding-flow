@@ -32,7 +32,7 @@ export function RealisticTargetScreen({ currentScreenTime, idealScreenTime, onCo
   return (
     <div className="space-y-12 text-center animate-in fade-in duration-700">
       <div className="space-y-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">
           Loosing <span className="text-cyan-400">{hoursDifference.toFixed(0)}h</span> of screen time is a realistic
           target. It's not hard at all!
         </h1>

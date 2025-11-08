@@ -10,21 +10,6 @@ interface WelcomeScreenProps {
 export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-between p-6 relative overflow-hidden">
-      {/* Video Background (placeholder) */}
-      <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-30"
-          poster="/abstract-flowing-dark-patterns.jpg"
-        >
-          <source src="/videoblok.mov" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/80 to-background" />
-      </div>
-
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-2xl mx-auto text-center space-y-8">
         {/* Logo */}

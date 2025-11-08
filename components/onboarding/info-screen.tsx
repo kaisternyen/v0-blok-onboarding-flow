@@ -22,7 +22,11 @@ export function InfoScreen({ title, content, image, onContinue }: InfoScreenProp
         <p className="text-lg text-muted-foreground max-w-lg mx-auto text-pretty">{content}</p>
       </div>
 
-      <Button onClick={onContinue} className="h-14 px-12 text-lg font-semibold rounded-full" size="lg">
+      <Button
+        onClick={onContinue}
+        className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
+        size="lg"
+      >
         Continue
       </Button>
     </div>

@@ -170,7 +170,7 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header with Progress */}
-      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur-sm border-b border-border">
+      <div className="fixed top-0 left-0 right-0 z-20 bg-background/30 backdrop-blur-md border-b border-border/50">
         <div className="max-w-4xl mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={handlePrevious} className="shrink-0">
@@ -188,7 +188,7 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
 
       {/* Content with fade transition */}
       <div
-        className="flex-1 flex items-center justify-center p-6 transition-opacity duration-200"
+        className="flex-1 flex items-center justify-center p-6 pt-20 transition-opacity duration-200"
         style={{ opacity: isFading ? 0 : 1 }}
       >
         <div className="w-full max-w-2xl">

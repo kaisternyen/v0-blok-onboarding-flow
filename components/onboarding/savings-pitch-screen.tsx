@@ -64,39 +64,53 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           className="w-full max-w-lg mt-8"
         >
           <div className="bg-card/50 rounded-xl p-6 border border-border">
-            <div className="flex items-end justify-around h-64 gap-3">
+            <div className="flex items-end justify-around h-48 gap-3 pt-4">
               {chartData.map((item, index) => {
                 const totalHeight = item.productive + item.moderate + item.distracting
                 const maxTotal = 85 // approximate max for scaling
+                const containerHeight = 192 // h-48 = 192px
+                const availableHeight = containerHeight - 16 // subtract pt-4 (16px) padding
+                const barHeight = (totalHeight / maxTotal) * availableHeight
+                const distractingHeight = (item.distracting / totalHeight) * barHeight
+                const moderateHeight = (item.moderate / totalHeight) * barHeight
+                const productiveHeight = (item.productive / totalHeight) * barHeight
 
                 return (
                   <div key={item.day} className="flex flex-col items-center gap-2 flex-1">
-                    <motion.div
-                      initial={{ height: 0 }}
-                      animate={{ height: `${(totalHeight / maxTotal) * 100}%` }}
-                      transition={{ duration: 0.8, delay: index * 0.1 }}
-                      className="w-full max-w-[50px] rounded-t-lg overflow-hidden flex flex-col-reverse"
-                    >
-                      {/* Bottom: Distracting (orange) */}
-                      <div
-                        className="bg-orange-500 w-full"
-                        style={{ height: `${(item.distracting / totalHeight) * 100}%` }}
-                      />
-                      {/* Middle: Moderate (cyan) */}
-                      <div
-                        className="bg-cyan-400 w-full"
-                        style={{ height: `${(item.moderate / totalHeight) * 100}%` }}
-                      />
-                      {/* Top: Productive (blue) */}
-                      <div
-                        className="bg-blue-500 w-full"
-                        style={{ height: `${(item.productive / totalHeight) * 100}%` }}
-                      />
-                    </motion.div>
+                    <div className="flex-1 flex items-end w-full max-w-[50px]">
+                      <motion.div
+                        initial={{ height: 0 }}
+                        animate={{ height: `${barHeight}px` }}
+                        transition={{ duration: 0.8, delay: index * 0.1, ease: "easeOut" }}
+                        className="w-full overflow-hidden flex flex-col"
+                      >
+                        {/* Bottom: Productive (blue) */}
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${productiveHeight}px` }}
+                          transition={{ duration: 0.6, delay: index * 0.1 + 0.3, ease: "easeOut" }}
+                          className="bg-blue-500 w-full flex-shrink-0"
+                        />
+                        {/* Middle: Moderate (cyan) */}
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${moderateHeight}px` }}
+                          transition={{ duration: 0.6, delay: index * 0.1 + 0.4, ease: "easeOut" }}
+                          className="bg-cyan-400 w-full flex-shrink-0"
+                        />
+                        {/* Top: Distracting (orange) */}
+                        <motion.div
+                          initial={{ height: 0 }}
+                          animate={{ height: `${distractingHeight}px` }}
+                          transition={{ duration: 0.6, delay: index * 0.1 + 0.5, ease: "easeOut" }}
+                          className="bg-orange-500 w-full flex-shrink-0"
+                        />
+                      </motion.div>
+                    </div>
                     <motion.span
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 0.3 + index * 0.1 }}
+                      transition={{ delay: 0.5 + index * 0.1 }}
                       className="text-xs text-muted-foreground whitespace-nowrap"
                     >
                       {item.day}
@@ -107,7 +121,12 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
             </div>
 
             {/* Legend */}
-            <div className="flex justify-center gap-6 mt-6 text-xs">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2 }}
+              className="flex justify-center gap-6 mt-6 text-xs"
+            >
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-blue-500"></div>
                 <span className="text-muted-foreground">Productive</span>
@@ -120,7 +139,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
                 <div className="w-3 h-3 rounded-full bg-orange-500"></div>
                 <span className="text-muted-foreground">Distracting</span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       )}
