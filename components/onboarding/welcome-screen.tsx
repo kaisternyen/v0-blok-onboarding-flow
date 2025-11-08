@@ -29,12 +29,12 @@ export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
           loop
           muted
           playsInline
-          className="w-full max-w-[250px] mx-auto h-auto rounded-lg shadow-lg"
+          className="w-full max-w-[200px] sm:max-w-[220px] md:max-w-[250px] mx-auto h-auto rounded-lg shadow-lg"
         />
       </div>
 
       {/* Bottom Actions */}
-      <div className="relative z-10 w-full max-w-md mx-auto">
+      <div className="sticky bottom-0 z-10 w-full max-w-md mx-auto pt-4 pb-6 bg-background/95 backdrop-blur-sm">
         <Button onClick={onContinue} className="w-full h-14 text-lg font-semibold rounded-full" size="lg">
           Start my quiz
         </Button>
