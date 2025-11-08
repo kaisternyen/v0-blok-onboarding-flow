@@ -74,7 +74,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           transition={{ duration: 0.6 }}
           className="w-full max-w-2xl mt-4 sm:mt-8"
         >
-          <div className="bg-card/50 rounded-xl p-3 sm:p-6 border border-border">
+          <div className="bg-card/50 rounded-xl px-3 sm:px-6 py-3.5 sm:py-7 border border-border">
             <div className="flex items-end justify-around h-52 sm:h-60 gap-1.5 sm:gap-3 pt-4">
               {chartData.map((item, index) => {
                 const totalHeight = item.productive + item.moderate + item.distracting

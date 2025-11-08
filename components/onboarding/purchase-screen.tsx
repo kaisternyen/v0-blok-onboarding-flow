@@ -46,10 +46,10 @@ export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenPr
       {/* Content */}
       <div className="max-w-2xl mx-auto p-6 space-y-8">
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 mx-auto flex items-center justify-center">
-            <Image src="/logo-blok.svg" alt="Blok" width={120} height={120} />
+          <div className="w-24 h-24 mx-auto flex items-center justify-center">
+            <Image src="/logo-blok.svg" alt="Blok" width={160} height={160} />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground text-balance leading-tight">
             {variant === "experiment" ? "Get Your Blok Card" : "Blok Membership"}
           </h1>
           <p className="text-lg text-muted-foreground">Take back control of your technology today.</p>
