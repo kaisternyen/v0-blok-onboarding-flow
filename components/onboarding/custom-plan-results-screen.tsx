@@ -279,7 +279,7 @@ export function CustomPlanResultsScreen({ answers, onContinue }: CustomPlanResul
         className="pt-6"
       >
         <Button onClick={onContinue} size="lg" className="w-full rounded-full text-lg py-6">
-          Continue to Blok Membership
+          Continue
         </Button>
       </motion.div>
     </div>

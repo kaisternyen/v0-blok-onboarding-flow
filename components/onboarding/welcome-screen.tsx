@@ -23,19 +23,14 @@ export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
         </div>
         
         {/* Video */}
-        <div className="w-full max-w-[250px] mx-auto border border-border rounded-lg p-4 space-y-4">
-          <video
-            src="/blok.mov"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-auto rounded-lg shadow-lg"
-          />
-          <p className="text-base text-foreground/70 leading-relaxed max-w-lg mx-auto">
-            Pickups are one of the strongest indicators of a phone addiction. The average Blok user reduces them by 86%
-          </p>
-        </div>
+        <video
+          src="/blok.mov"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full max-w-[250px] mx-auto h-auto rounded-lg shadow-lg"
+        />
       </div>
 
       {/* Bottom Actions */}

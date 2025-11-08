@@ -107,12 +107,15 @@ export function DailyPickupsChartScreen({ onContinue }: DailyPickupsChartScreenP
               <span className="text-foreground/70">With Blokd</span>
             </div>
           </motion.div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: showChart ? 1 : 0 }}
+            transition={{ delay: 1.4 }}
+            className="text-sm text-foreground/80 mt-6 text-center"
+          >
+            Pickups are one of the strongest indicators of a phone addiction. The average Blok user reduces them by 86%
+          </motion.p>
         </Card>
-
-        <p className="text-base text-foreground/70 leading-relaxed max-w-lg mx-auto">
-          Pickups are one of the strongest indicators of a phone addiction. The average Blok user reduces them by{" "}
-          <span className="font-semibold text-foreground">86%</span>
-        </p>
       </div>
 
       <Button
