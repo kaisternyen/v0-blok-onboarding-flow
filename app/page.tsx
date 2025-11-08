@@ -10,14 +10,37 @@ import { trackScreenView, trackABTestVariant, trackSessionStart } from "@/lib/mi
 const getABTestVariant = () => {
   if (typeof window === "undefined") return "control"
 
-  // Check if variant already assigned in session storage
-  const stored = sessionStorage.getItem("ab_test_variant")
-  if (stored) return stored
+  try {
+    // Check if variant already assigned (prefer localStorage for cross-session consistency)
+    const stored = localStorage.getItem("ab_test_variant") || sessionStorage.getItem("ab_test_variant")
+    if (stored) {
+      // Sync to localStorage if it was only in sessionStorage
+      if (!localStorage.getItem("ab_test_variant")) {
+        localStorage.setItem("ab_test_variant", stored)
+      }
+      return stored
+    }
 
-  // 50/50 random assignment
-  const variant = Math.random() < 0.5 ? "control" : "experiment"
-  sessionStorage.setItem("ab_test_variant", variant)
-  return variant
+    // 50/50 random assignment using crypto.getRandomValues for better randomness
+    const randomValue = crypto.getRandomValues(new Uint32Array(1))[0] / (0xFFFFFFFF + 1)
+    const variant = randomValue < 0.5 ? "control" : "experiment"
+    
+    // Store in both localStorage (for persistence) and sessionStorage (for fallback)
+    localStorage.setItem("ab_test_variant", variant)
+    sessionStorage.setItem("ab_test_variant", variant)
+    
+    return variant
+  } catch (error) {
+    // Fallback to Math.random() if crypto API or storage fails
+    console.warn("A/B test variant assignment fallback:", error)
+    const variant = Math.random() < 0.5 ? "control" : "experiment"
+    try {
+      sessionStorage.setItem("ab_test_variant", variant)
+    } catch {
+      // Storage completely unavailable
+    }
+    return variant
+  }
 }
 
 export default function OnboardingPage() {

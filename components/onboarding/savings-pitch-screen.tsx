@@ -20,6 +20,7 @@ function parseScreenTime(screenTime: string): number {
 export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScreenProps) {
   const [showChart, setShowChart] = useState(false)
   const [showCaption, setShowCaption] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
 
   const dailyHours = parseScreenTime(screenTime)
   const hoursSaved = dailyHours * 0.6 // 60% reduction
@@ -35,6 +36,13 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
   ]
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640)
+    }
+    
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+
     const timer1 = setTimeout(() => {
       setShowChart(true)
     }, 300)
@@ -44,16 +52,19 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
     }, 1800)
 
     return () => {
+      window.removeEventListener("resize", checkMobile)
       clearTimeout(timer1)
       clearTimeout(timer2)
     }
   }, [])
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-6 space-y-8">
+    <div className="flex flex-col items-center justify-center min-h-screen sm:min-h-[70vh] text-center px-4 sm:px-6 space-y-6 sm:space-y-8 py-8 sm:py-0">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <p className="text-xl text-foreground leading-relaxed mb-2">However, we can help you cut that down by</p>
-        <div className="text-6xl font-bold text-blue-400 my-4">{yearsSaved}+ years</div>
+        <p className="text-base sm:text-xl text-foreground leading-relaxed mb-2 px-2">
+          However, we can help you cut that down by
+        </p>
+        <div className="text-4xl sm:text-6xl font-bold text-blue-400 my-4">{yearsSaved}+ years</div>
       </motion.div>
 
       {showChart && (
@@ -61,14 +72,14 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="w-full max-w-lg mt-8"
+          className="w-full max-w-2xl mt-4 sm:mt-8"
         >
-          <div className="bg-card/50 rounded-xl p-6 border border-border">
-            <div className="flex items-end justify-around h-48 gap-3 pt-4">
+          <div className="bg-card/50 rounded-xl p-3 sm:p-6 border border-border">
+            <div className="flex items-end justify-around h-40 sm:h-48 gap-1.5 sm:gap-3 pt-4">
               {chartData.map((item, index) => {
                 const totalHeight = item.productive + item.moderate + item.distracting
                 const maxTotal = 85 // approximate max for scaling
-                const containerHeight = 192 // h-48 = 192px
+                const containerHeight = isMobile ? 160 : 192 // h-40 on mobile (160px), h-48 on desktop (192px)
                 const availableHeight = containerHeight - 16 // subtract pt-4 (16px) padding
                 const barHeight = (totalHeight / maxTotal) * availableHeight
                 const distractingHeight = (item.distracting / totalHeight) * barHeight
@@ -76,8 +87,8 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
                 const productiveHeight = (item.productive / totalHeight) * barHeight
 
                 return (
-                  <div key={item.day} className="flex flex-col items-center gap-2 flex-1">
-                    <div className="flex-1 flex items-end w-full max-w-[50px]">
+                  <div key={item.day} className="flex flex-col items-center gap-1.5 sm:gap-2 flex-1">
+                    <div className="flex-1 flex items-end w-full max-w-[32px] sm:max-w-[50px]">
                       <motion.div
                         initial={{ height: 0 }}
                         animate={{ height: `${barHeight}px` }}
@@ -111,7 +122,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.5 + index * 0.1 }}
-                      className="text-xs text-muted-foreground whitespace-nowrap"
+                      className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap"
                     >
                       {item.day}
                     </motion.span>
@@ -125,18 +136,18 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.2 }}
-              className="flex justify-center gap-6 mt-6 text-xs"
+              className="flex flex-wrap justify-center gap-3 sm:gap-6 mt-4 sm:mt-6 text-[10px] sm:text-xs"
             >
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-blue-500"></div>
                 <span className="text-muted-foreground">Productive</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-cyan-400"></div>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-cyan-400"></div>
                 <span className="text-muted-foreground">Moderate</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-orange-500"></div>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-orange-500"></div>
                 <span className="text-muted-foreground">Distracting</span>
               </div>
             </motion.div>
@@ -149,7 +160,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="text-sm text-muted-foreground max-w-md leading-relaxed"
+          className="text-xs sm:text-sm text-muted-foreground max-w-md leading-relaxed px-2"
         >
           <p>
             Based on Blok's historical data, we see users reduce screen time by an average of{" "}
@@ -161,7 +172,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: showCaption ? 1 : 0 }} transition={{ delay: 0.5 }}>
         <Button
           onClick={onContinue}
-          className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
+          className="w-full max-w-md h-12 sm:h-14 text-base sm:text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
           size="lg"
         >
           Continue
