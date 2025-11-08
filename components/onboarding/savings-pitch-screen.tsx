@@ -75,11 +75,11 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           className="w-full max-w-2xl mt-4 sm:mt-8"
         >
           <div className="bg-card/50 rounded-xl p-3 sm:p-6 border border-border">
-            <div className="flex items-end justify-around h-40 sm:h-48 gap-1.5 sm:gap-3 pt-4">
+            <div className="flex items-end justify-around h-52 sm:h-60 gap-1.5 sm:gap-3 pt-4">
               {chartData.map((item, index) => {
                 const totalHeight = item.productive + item.moderate + item.distracting
                 const maxTotal = 85 // approximate max for scaling
-                const containerHeight = isMobile ? 160 : 192 // h-40 on mobile (160px), h-48 on desktop (192px)
+                const containerHeight = isMobile ? 208 : 240 // h-52 on mobile (208px), h-60 on desktop (240px)
                 const availableHeight = containerHeight - 16 // subtract pt-4 (16px) padding
                 const barHeight = (totalHeight / maxTotal) * availableHeight
                 const distractingHeight = (item.distracting / totalHeight) * barHeight

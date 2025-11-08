@@ -96,7 +96,7 @@ const surveySteps = [
     id: "q9_ideal_screen_time",
     title: "What is your ideal daily screen time?",
     subtitle: "Your best guess is OK.",
-    options: ["1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours"],
+    options: ["Less than 1 hour", "1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours"],
   },
   {
     type: "realistic_target",
@@ -177,6 +177,31 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
     }, 200)
   }
 
+  // Helper function to get the maximum hours from a screen time range
+  const getMaxHours = (screenTime: string): number => {
+    // Handle "Less than 1 hour" option
+    if (screenTime.toLowerCase().includes("less than") || screenTime.toLowerCase().includes("under")) {
+      return 1
+    }
+    const match = screenTime.match(/(\d+)-(\d+)/)
+    if (match) {
+      return Number.parseInt(match[2])
+    }
+    return 0
+  }
+
+  // Filter options for ideal screen time based on current screen time
+  const getFilteredOptions = (stepId: string, baseOptions: string[]): string[] => {
+    if (stepId === "q9_ideal_screen_time" && answers.q3_screen_time) {
+      const currentMaxHours = getMaxHours(answers.q3_screen_time)
+      return baseOptions.filter((option) => {
+        const optionMaxHours = getMaxHours(option)
+        return optionMaxHours < currentMaxHours
+      })
+    }
+    return baseOptions
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header with Progress */}
@@ -204,16 +229,16 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
         <div className="w-full max-w-2xl">
           {currentStepData.type === "question" && (
             <SurveyQuestion
-              title={currentStepData.title}
+              title={currentStepData.title || ""}
               subtitle={currentStepData.subtitle}
-              options={currentStepData.options || []}
+              options={getFilteredOptions(currentStepData.id, currentStepData.options || [])}
               selectedAnswer={answers[currentStepData.id]}
               onAnswer={handleAnswer}
             />
           )}
           {currentStepData.type === "info" && (
             <InfoScreen
-              title={currentStepData.title}
+              title={currentStepData.title || ""}
               content={currentStepData.content || ""}
               image={currentStepData.image || ""}
               onContinue={handleNext}

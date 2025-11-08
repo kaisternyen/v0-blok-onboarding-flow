@@ -13,7 +13,7 @@ interface InfoScreenProps {
 export function InfoScreen({ title, content, image, onContinue }: InfoScreenProps) {
   return (
     <div className="space-y-8 text-center animate-in fade-in duration-500">
-      <div className="relative w-full max-w-2xl mx-auto aspect-[16/9]">
+      <div className="relative w-full max-w-4xl mx-auto aspect-[16/9]">
         <Image src={image || "/placeholder.svg"} alt={title} fill className="object-contain" />
       </div>
 
