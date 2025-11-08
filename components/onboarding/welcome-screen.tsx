@@ -30,7 +30,7 @@ export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
         {/* Logo */}
         <div className="space-y-4">
           <div className="w-24 h-24 mx-auto flex items-center justify-center">
-            <Image src="/logo-blok.svg" alt="Blok" width={96} height={96} priority />
+            <Image src="/logo-blok.svg" alt="Blok" width={120} height={120} priority />
           </div>
           <h1 className="text-4xl font-bold text-foreground text-balance leading-tight md:text-4xl">
             The physical solution for digital distractions

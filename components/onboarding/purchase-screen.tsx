@@ -31,7 +31,7 @@ export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenPr
       <div className="max-w-2xl mx-auto p-6 space-y-8">
         <div className="text-center space-y-4">
           <div className="w-16 h-16 mx-auto flex items-center justify-center">
-            <Image src="/logo-blok.svg" alt="Blok" width={64} height={64} />
+            <Image src="/logo-blok.svg" alt="Blok" width={120} height={120} />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
             {variant === "experiment" ? "Get Your Blok Card" : "Blok Membership"}

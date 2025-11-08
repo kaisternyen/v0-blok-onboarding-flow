@@ -20,7 +20,7 @@ export function ScreenTimeComparisonScreen({ onContinue }: ScreenTimeComparisonS
   return (
     <div className="space-y-8 text-center animate-in fade-in duration-700">
       <div className="space-y-4">
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">
+        <h1 className="text-3xl font-bold text-foreground leading-tight md:text-2xl">
           Cut your screen time by more than half.
         </h1>
 
