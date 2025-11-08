@@ -151,10 +151,9 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           transition={{ duration: 0.6 }}
           className="text-sm text-muted-foreground max-w-md leading-relaxed"
         >
-          <p>Based on Blok's historical data,</p>
-          <p>we see users reduce screen time</p>
           <p>
-            by an average of <span className="font-semibold text-foreground">72%</span>
+            Based on Blok's historical data, we see users reduce screen time by an average of{" "}
+            <span className="font-semibold text-foreground">72%</span>
           </p>
         </motion.div>
       )}
