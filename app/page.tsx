@@ -1,10 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { WelcomeScreen } from "@/components/onboarding/welcome-screen"
 import { SurveyFlow } from "@/components/onboarding/survey-flow"
 import { PurchaseScreen } from "@/components/onboarding/purchase-screen"
 import { OrderConfirmation } from "@/components/onboarding/order-confirmation"
+import { trackScreenView, trackABTestVariant } from "@/lib/mixpanel"
 
 const getABTestVariant = () => {
   if (typeof window === "undefined") return "control"
@@ -22,6 +23,18 @@ const getABTestVariant = () => {
 export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState<string>("welcome")
   const [abTestVariant] = useState(getABTestVariant())
+
+  // Track A/B test variant on mount
+  useEffect(() => {
+    trackABTestVariant(abTestVariant)
+  }, [abTestVariant])
+
+  // Track screen views when step changes
+  useEffect(() => {
+    trackScreenView(currentStep, {
+      ab_test_variant: abTestVariant,
+    })
+  }, [currentStep, abTestVariant])
 
   const handleContinue = () => {
     setCurrentStep("survey")

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { ChevronLeft } from "lucide-react"
@@ -15,6 +15,7 @@ import { DailyPickupsChartScreen } from "./daily-pickups-chart-screen"
 import { RealisticTargetScreen } from "./realistic-target-screen"
 import { ScreenTimeComparisonScreen } from "./screen-time-comparison-screen"
 import { PrivacyScreen } from "./privacy-screen"
+import { trackScreenView } from "@/lib/mixpanel"
 
 interface SurveyFlowProps {
   onComplete: () => void
@@ -137,6 +138,15 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
 
   const currentStepData = surveySteps[currentStepIndex]
   const progress = ((currentStepIndex + 1) / surveySteps.length) * 100
+
+  // Track screen view when step changes
+  useEffect(() => {
+    trackScreenView(`survey_${currentStepData.id}`, {
+      step_index: currentStepIndex,
+      step_type: currentStepData.type,
+      total_steps: surveySteps.length,
+    })
+  }, [currentStepIndex, currentStepData.id, currentStepData.type])
 
   const handleAnswer = (answer: string) => {
     setAnswers({ ...answers, [currentStepData.id]: answer })

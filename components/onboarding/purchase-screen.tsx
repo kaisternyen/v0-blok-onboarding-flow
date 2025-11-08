@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { X } from "lucide-react"
 import Image from "next/image"
+import { trackShopifyButtonClick, addUTMParameters } from "@/lib/mixpanel"
 
 interface PurchaseScreenProps {
   variant: string
@@ -13,14 +14,22 @@ interface PurchaseScreenProps {
 
 export function PurchaseScreen({ variant, onComplete, onBack }: PurchaseScreenProps) {
   const handleShopifyRedirect = () => {
+    // Track Shopify button click
+    trackShopifyButtonClick(variant, {
+      offer_type: variant === "experiment" ? "one_time_purchase" : "subscription_bundle",
+    })
+
     // A/B test product URLs
     // Experiment: One-time purchase
     // Control: Subscription
-    const productUrl = variant === "experiment" 
+    const baseUrl = variant === "experiment" 
       ? "https://blok.so/cart/44304860938380:1"
       : "https://blok.so/cart/44536102879372:1,44378768375948:1"
     
-    window.open(productUrl, "_blank")
+    // Add UTM parameters
+    const urlWithUTM = addUTMParameters(baseUrl, variant)
+    
+    window.open(urlWithUTM, "_blank")
   }
 
   return (
