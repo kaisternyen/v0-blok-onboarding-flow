@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
 
 interface ImpactStatsScreenProps {
   screenTime: string
@@ -52,16 +53,10 @@ export function ImpactStatsScreen({ screenTime, onContinue }: ImpactStatsScreenP
       return () => clearInterval(timer2)
     }, 600)
 
-    // Auto continue after 5 seconds
-    const timer3 = setTimeout(() => {
-      onContinue()
-    }, 5000)
-
     return () => {
       clearTimeout(timer1)
-      clearTimeout(timer3)
     }
-  }, [lifeYears, onContinue])
+  }, [lifeYears])
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-6 space-y-8">
@@ -103,6 +98,16 @@ export function ImpactStatsScreen({ screenTime, onContinue }: ImpactStatsScreenP
           </p>
         </motion.div>
       )}
+
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: showSecondMessage ? 1 : 0 }} transition={{ delay: 2.5 }}>
+        <Button
+          onClick={onContinue}
+          className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
+          size="lg"
+        >
+          Continue
+        </Button>
+      </motion.div>
     </div>
   )
 }

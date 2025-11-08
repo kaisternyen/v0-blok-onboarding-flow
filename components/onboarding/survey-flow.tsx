@@ -8,8 +8,13 @@ import { SurveyQuestion } from "./survey-question"
 import { InfoScreen } from "./info-screen"
 import { ImpactStatsScreen } from "./impact-stats-screen"
 import { SavingsPitchScreen } from "./savings-pitch-screen"
+import { PlanReadyScreen } from "./plan-ready-screen"
 import { CustomPlanGeneratingScreen } from "./custom-plan-generating-screen"
 import { CustomPlanResultsScreen } from "./custom-plan-results-screen"
+import { DailyPickupsChartScreen } from "./daily-pickups-chart-screen"
+import { RealisticTargetScreen } from "./realistic-target-screen"
+import { ScreenTimeComparisonScreen } from "./screen-time-comparison-screen"
+import { PrivacyScreen } from "./privacy-screen"
 
 interface SurveyFlowProps {
   onComplete: () => void
@@ -61,6 +66,10 @@ const surveySteps = [
     options: ["Rarely", "A few times a day", "Every hour", "Lots of times per hour"],
   },
   {
+    type: "daily_pickups_chart",
+    id: "daily_pickups_chart",
+  },
+  {
     type: "question",
     id: "q1_time_of_day",
     title: "When do you struggle most with phone distractions?",
@@ -83,10 +92,33 @@ const surveySteps = [
   },
   {
     type: "question",
+    id: "q9_ideal_screen_time",
+    title: "What is your ideal daily screen time?",
+    subtitle: "Your best guess is OK.",
+    options: ["1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours"],
+  },
+  {
+    type: "realistic_target",
+    id: "realistic_target",
+  },
+  {
+    type: "screen_time_comparison",
+    id: "screen_time_comparison",
+  },
+  {
+    type: "question",
     id: "q2_activity",
     title: "Which activity consumes most of your time?",
     subtitle: "Let's get those apps Blokd.",
     options: ["Social Media", "Games", "News", "Shopping", "Adult Sites"],
+  },
+  {
+    type: "privacy",
+    id: "privacy",
+  },
+  {
+    type: "plan_ready",
+    id: "plan_ready",
   },
   {
     type: "plan_generating",
@@ -101,6 +133,7 @@ const surveySteps = [
 export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [isFading, setIsFading] = useState(false)
 
   const currentStepData = surveySteps[currentStepIndex]
   const progress = ((currentStepIndex + 1) / surveySteps.length) * 100
@@ -111,19 +144,27 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
   }
 
   const handleNext = () => {
-    if (currentStepIndex < surveySteps.length - 1) {
-      setCurrentStepIndex(currentStepIndex + 1)
-    } else {
-      onComplete()
-    }
+    setIsFading(true)
+    setTimeout(() => {
+      if (currentStepIndex < surveySteps.length - 1) {
+        setCurrentStepIndex(currentStepIndex + 1)
+      } else {
+        onComplete()
+      }
+      setIsFading(false)
+    }, 200)
   }
 
   const handlePrevious = () => {
-    if (currentStepIndex > 0) {
-      setCurrentStepIndex(currentStepIndex - 1)
-    } else {
-      onBack()
-    }
+    setIsFading(true)
+    setTimeout(() => {
+      if (currentStepIndex > 0) {
+        setCurrentStepIndex(currentStepIndex - 1)
+      } else {
+        onBack()
+      }
+      setIsFading(false)
+    }, 200)
   }
 
   return (
@@ -145,8 +186,11 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
         </div>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 flex items-center justify-center p-6">
+      {/* Content with fade transition */}
+      <div
+        className="flex-1 flex items-center justify-center p-6 transition-opacity duration-200"
+        style={{ opacity: isFading ? 0 : 1 }}
+      >
         <div className="w-full max-w-2xl">
           {currentStepData.type === "question" && (
             <SurveyQuestion
@@ -171,6 +215,17 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
           {currentStepData.type === "savings_pitch" && (
             <SavingsPitchScreen screenTime={answers.q3_screen_time || "3-4 hours"} onContinue={handleNext} />
           )}
+          {currentStepData.type === "daily_pickups_chart" && <DailyPickupsChartScreen onContinue={handleNext} />}
+          {currentStepData.type === "realistic_target" && (
+            <RealisticTargetScreen
+              currentScreenTime={answers.q3_screen_time || "3-4 hours"}
+              idealScreenTime={answers.q9_ideal_screen_time || "1-2 hours"}
+              onContinue={handleNext}
+            />
+          )}
+          {currentStepData.type === "screen_time_comparison" && <ScreenTimeComparisonScreen onContinue={handleNext} />}
+          {currentStepData.type === "privacy" && <PrivacyScreen onContinue={handleNext} />}
+          {currentStepData.type === "plan_ready" && <PlanReadyScreen onContinue={handleNext} />}
           {currentStepData.type === "plan_generating" && <CustomPlanGeneratingScreen onComplete={handleNext} />}
           {currentStepData.type === "plan_results" && (
             <CustomPlanResultsScreen answers={answers} onContinue={onComplete} />

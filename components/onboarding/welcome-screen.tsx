@@ -4,10 +4,9 @@ import { Button } from "@/components/ui/button"
 
 interface WelcomeScreenProps {
   onContinue: () => void
-  onAlreadyHaveBlok: () => void
 }
 
-export function WelcomeScreen({ onContinue, onAlreadyHaveBlok }: WelcomeScreenProps) {
+export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-between p-6 relative overflow-hidden">
       {/* Video Background (placeholder) */}
@@ -39,17 +38,9 @@ export function WelcomeScreen({ onContinue, onAlreadyHaveBlok }: WelcomeScreenPr
       </div>
 
       {/* Bottom Actions */}
-      <div className="relative z-10 w-full max-w-md mx-auto space-y-4">
+      <div className="relative z-10 w-full max-w-md mx-auto">
         <Button onClick={onContinue} className="w-full h-14 text-lg font-semibold rounded-full" size="lg">
-          Continue
-        </Button>
-        <Button
-          onClick={onAlreadyHaveBlok}
-          variant="outline"
-          className="w-full h-14 text-lg font-semibold rounded-full border-2 border-primary/30 hover:border-primary/60 bg-transparent"
-          size="lg"
-        >
-          Already have a Blok?
+          Start my quiz
         </Button>
       </div>
     </div>
