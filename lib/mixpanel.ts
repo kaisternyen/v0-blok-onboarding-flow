@@ -6,11 +6,10 @@ let isInitialized = false
 
 // Initialize Mixpanel
 if (typeof window !== "undefined") {
-  // Replace with your actual Mixpanel token
-  const MIXPANEL_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN || ""
-  
-  if (MIXPANEL_TOKEN) {
-    mixpanel.init(MIXPANEL_TOKEN, {
+  const token = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN
+
+  if (token) {
+    mixpanel.init(token, {
       debug: process.env.NODE_ENV === "development",
       track_pageview: false, // We'll track pageviews manually
       persistence: "localStorage",
@@ -27,7 +26,7 @@ const isMixpanelReady = () => {
 // Track screen view
 export const trackScreenView = (screenName: string, properties?: Record<string, any>) => {
   if (!isMixpanelReady()) return
-  
+
   mixpanel.track("BLOKWEB Screen Viewed", {
     screen_name: screenName,
     ...properties,
@@ -37,11 +36,11 @@ export const trackScreenView = (screenName: string, properties?: Record<string, 
 // Track A/B test variant
 export const trackABTestVariant = (variant: string) => {
   if (!isMixpanelReady()) return
-  
+
   mixpanel.register({
     ab_test_variant: variant,
   })
-  
+
   mixpanel.track("BLOKWEB AB Test Variant Assigned", {
     variant,
   })
@@ -50,7 +49,7 @@ export const trackABTestVariant = (variant: string) => {
 // Track Shopify button click
 export const trackShopifyButtonClick = (variant: string, properties?: Record<string, any>) => {
   if (!isMixpanelReady()) return
-  
+
   mixpanel.track("BLOKWEB Shopify Button Clicked", {
     variant,
     ...properties,
@@ -76,17 +75,16 @@ export const addUTMParameters = (url: string, variant: string): string => {
 // Track custom event
 export const trackEvent = (eventName: string, properties?: Record<string, any>) => {
   if (!isMixpanelReady()) return
-  
+
   mixpanel.track(eventName, properties)
 }
 
 // Identify user (if you have user ID)
 export const identifyUser = (userId: string, properties?: Record<string, any>) => {
   if (!isMixpanelReady()) return
-  
+
   mixpanel.identify(userId)
   if (properties) {
     mixpanel.people.set(properties)
   }
 }
-
