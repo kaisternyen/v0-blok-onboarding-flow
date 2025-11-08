@@ -5,7 +5,7 @@ import { WelcomeScreen } from "@/components/onboarding/welcome-screen"
 import { SurveyFlow } from "@/components/onboarding/survey-flow"
 import { PurchaseScreen } from "@/components/onboarding/purchase-screen"
 import { OrderConfirmation } from "@/components/onboarding/order-confirmation"
-import { trackScreenView, trackABTestVariant } from "@/lib/mixpanel"
+import { trackScreenView, trackABTestVariant, trackSessionStart } from "@/lib/mixpanel"
 
 const getABTestVariant = () => {
   if (typeof window === "undefined") return "control"
@@ -23,6 +23,13 @@ const getABTestVariant = () => {
 export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState<string>("welcome")
   const [abTestVariant] = useState(getABTestVariant())
+
+  // Track session start on mount (only once per browser session)
+  useEffect(() => {
+    trackSessionStart({
+      ab_test_variant: abTestVariant,
+    })
+  }, [abTestVariant])
 
   // Track A/B test variant on mount
   useEffect(() => {

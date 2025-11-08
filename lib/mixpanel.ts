@@ -33,6 +33,24 @@ export const trackScreenView = (screenName: string, properties?: Record<string, 
   })
 }
 
+// Track session start
+export const trackSessionStart = (properties?: Record<string, any>) => {
+  if (!isMixpanelReady()) return
+  if (typeof window === "undefined") return
+
+  // Check if session already started in this browser session
+  const sessionStarted = sessionStorage.getItem("mixpanel_session_started")
+  if (sessionStarted) return
+
+  // Mark session as started
+  sessionStorage.setItem("mixpanel_session_started", "true")
+
+  mixpanel.track("BLOKWEB Session Start", {
+    timestamp: new Date().toISOString(),
+    ...properties,
+  })
+}
+
 // Track A/B test variant
 export const trackABTestVariant = (variant: string) => {
   if (!isMixpanelReady()) return
