@@ -9,9 +9,11 @@ const _inter = V0_Font_Inter({ subsets: ['latin'], weight: ["100","200","300","4
 const _geistMono = V0_Font_Geist_Mono({ subsets: ['latin'], weight: ["100","200","300","400","500","600","700","800","900"] })
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'Blok - Screen Time Management',
+  description: 'Take control of your screen time with Blok. Set realistic targets and reduce your phone usage.',
+  icons: {
+    icon: '/logo-blok.svg',
+  },
 }
 
 export default function RootLayout({
