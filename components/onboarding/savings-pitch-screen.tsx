@@ -61,7 +61,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
   return (
     <div className="flex flex-col items-center justify-center min-h-screen sm:min-h-[70vh] text-center px-4 sm:px-6 space-y-6 sm:space-y-8 py-8 sm:py-0">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <p className="text-base sm:text-xl text-foreground leading-relaxed mb-2 px-2">
+        <p className="text-base sm:text-xl text-foreground leading-relaxed mb-2 px-6 sm:px-8">
           However, we can help you cut that down by
         </p>
         <div className="text-4xl sm:text-6xl font-bold text-blue-400 my-4">{yearsSaved}+ years</div>
@@ -75,12 +75,12 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
           className="w-full max-w-2xl mt-4 sm:mt-8"
         >
           <div className="bg-card/50 rounded-xl px-3 sm:px-6 py-3.5 sm:py-7 border border-border">
-            <div className="flex items-end justify-around h-52 sm:h-60 gap-1.5 sm:gap-3 pt-4">
+            <div className="flex items-end justify-around h-52 sm:h-60 gap-1.5 sm:gap-3 pt-6 sm:pt-8">
               {chartData.map((item, index) => {
                 const totalHeight = item.productive + item.moderate + item.distracting
                 const maxTotal = 85 // approximate max for scaling
                 const containerHeight = isMobile ? 208 : 240 // h-52 on mobile (208px), h-60 on desktop (240px)
-                const availableHeight = containerHeight - 16 // subtract pt-4 (16px) padding
+                const availableHeight = containerHeight - (isMobile ? 24 : 32) // subtract pt-6 (24px) on mobile, pt-8 (32px) on desktop padding
                 const barHeight = (totalHeight / maxTotal) * availableHeight
                 const distractingHeight = (item.distracting / totalHeight) * barHeight
                 const moderateHeight = (item.moderate / totalHeight) * barHeight
@@ -100,7 +100,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
                           initial={{ height: 0 }}
                           animate={{ height: `${productiveHeight}px` }}
                           transition={{ duration: 0.6, delay: index * 0.1 + 0.3, ease: "easeOut" }}
-                          className="bg-blue-500 w-full flex-shrink-0"
+                          className="bg-blue-500 w-full flex-shrink-0 rounded-t-[5px]"
                         />
                         {/* Middle: Moderate (cyan) */}
                         <motion.div
@@ -114,7 +114,7 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
                           initial={{ height: 0 }}
                           animate={{ height: `${distractingHeight}px` }}
                           transition={{ duration: 0.6, delay: index * 0.1 + 0.5, ease: "easeOut" }}
-                          className="bg-orange-500 w-full flex-shrink-0"
+                          className="bg-orange-500 w-full flex-shrink-0 rounded-b-[5px]"
                         />
                       </motion.div>
                     </div>

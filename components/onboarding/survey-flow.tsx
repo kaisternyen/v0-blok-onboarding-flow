@@ -226,7 +226,7 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
         className="flex-1 flex items-center justify-center p-6 pt-20 transition-opacity duration-200"
         style={{ opacity: isFading ? 0 : 1 }}
       >
-        <div className="w-full max-w-2xl">
+        <div className={`w-full ${currentStepData.type === "info" ? "max-w-6xl" : "max-w-2xl"}`}>
           {currentStepData.type === "question" && (
             <SurveyQuestion
               title={currentStepData.title || ""}
