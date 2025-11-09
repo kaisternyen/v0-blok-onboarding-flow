@@ -59,9 +59,9 @@ export function SavingsPitchScreen({ screenTime, onContinue }: SavingsPitchScree
   }, [])
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen sm:min-h-[70vh] text-center px-4 sm:px-6 space-y-6 sm:space-y-8 py-8 sm:py-0">
+    <div className="flex flex-col items-center justify-start text-center px-4 sm:px-6 space-y-6 sm:space-y-8 pt-0 pb-8 sm:pb-0">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-        <p className="text-base sm:text-xl text-foreground leading-relaxed mb-2 px-6 sm:px-8">
+        <p className="text-xl sm:text-2xl font-bold text-foreground leading-relaxed mb-2 px-6 sm:px-8">
           However, we can help you cut that down by
         </p>
         <div className="text-4xl sm:text-6xl font-bold text-blue-400 my-4">{yearsSaved}+ years</div>
