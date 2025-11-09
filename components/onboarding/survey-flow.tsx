@@ -6,132 +6,157 @@ import { Progress } from "@/components/ui/progress"
 import { ChevronLeft } from "lucide-react"
 import { SurveyQuestion } from "./survey-question"
 import { InfoScreen } from "./info-screen"
-import { ImpactStatsScreen } from "./impact-stats-screen"
-import { SavingsPitchScreen } from "./savings-pitch-screen"
-import { PlanReadyScreen } from "./plan-ready-screen"
-import { CustomPlanGeneratingScreen } from "./custom-plan-generating-screen"
-import { CustomPlanResultsScreen } from "./custom-plan-results-screen"
-import { DailyPickupsChartScreen } from "./daily-pickups-chart-screen"
-import { RealisticTargetScreen } from "./realistic-target-screen"
-import { ScreenTimeComparisonScreen } from "./screen-time-comparison-screen"
-import { PrivacyScreen } from "./privacy-screen"
+import { TimeShowcaseScreen } from "./time-showcase-screen"
+import { PainPointsScreen } from "./pain-points-screen"
+import { LifespanGridScreen } from "./lifespan-grid-screen"
+import { MoneyWastedScreen } from "./money-wasted-screen"
+import { SolutionIntroScreen } from "./solution-intro-screen"
+import { BenefitsScreen } from "./benefits-screen"
+import { TransformationGridScreen } from "./transformation-grid-screen"
+import { HowItWorksScreen } from "./how-it-works-screen"
+import { SocialProofScreen } from "./social-proof-screen"
+import { FeaturesScreen } from "./features-screen"
+import { FinalLandingScreen } from "./final-landing-screen"
 import { trackScreenView } from "@/lib/mixpanel"
 
 interface SurveyFlowProps {
   onComplete: () => void
   onBack: () => void
+  variant?: string
 }
 
 const surveySteps = [
   {
     type: "question",
-    id: "q0_age_range",
+    id: "q_age",
     title: "How old are you?",
     subtitle: "Select your age range.",
     options: ["Under 18", "18 to 24", "25 to 34", "35 to 44", "45 to 54", "55 to 64", "Over 64"],
   },
   {
     type: "question",
-    id: "q3_screen_time",
-    title: "What is your daily iPhone screen time?",
+    id: "q_screen_time",
+    title: "What's your daily screen time?",
     subtitle: "Your best guess is OK.",
-    options: ["1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours"],
-  },
-  {
-    type: "impact_stats",
-    id: "bad_news",
-  },
-  {
-    type: "savings_pitch",
-    id: "good_news",
+    options: ["Less than 1 hour", "1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours", "More than 8 hours"],
   },
   {
     type: "question",
-    id: "q6_management_method",
-    title: "How do you usually try to manage your usage?",
-    subtitle: "Did you try something before?",
-    options: ["iPhone's Screen Time Feature", "Screen Time Apps", "Uninstalling distracting apps", "None"],
-  },
-  {
-    type: "info",
-    id: "software_limits",
-    title: "Software Has Limits",
-    content: "Apps and settings are easy to bypass. Blok uses a physical solution that actually works.",
-    image: "/screen-limits-comparison.png",
+    id: "q_hour_value",
+    title: "How much do you value your hour?",
+    subtitle: "What is one hour of your time worth to you?",
+    options: ["$5", "$10", "$25", "$50", "$100", "More than $100"],
   },
   {
     type: "question",
-    id: "q4_unlock_frequency",
-    title: "How often do you unlock your phone without a clear reason?",
-    subtitle: "Your best guess is OK.",
-    options: ["Rarely", "A few times a day", "Every hour", "Lots of times per hour"],
-  },
-  {
-    type: "daily_pickups_chart",
-    id: "daily_pickups_chart",
+    id: "q_distraction_percent",
+    title: "What percent of that screen time is \"distraction content\"?",
+    subtitle: "Social media, doomscrolling, feeds, aimless videos",
+    options: ["Less than 25%", "25-50%", "50-75%", "75-90%", "More than 90%"],
   },
   {
     type: "question",
-    id: "q1_time_of_day",
-    title: "When do you struggle most with phone distractions?",
-    subtitle: "Pick the time that's hardest for you.",
-    options: ["Morning", "Afternoon", "Evening", "Night"],
+    id: "q_goals_blocked",
+    title: "Do you feel like spending time on your phone is stopping you from reaching some goals?",
+    subtitle: "Be honest with yourself.",
+    options: ["Yes, definitely", "Sometimes", "Not really", "No"],
   },
   {
     type: "question",
-    id: "q5_context_resist",
-    title: "In what context do you find it hardest to resist?",
-    subtitle: "Where do you lose focus?",
-    options: ["In bed", "School / Work", "During Breaks", "Commuting"],
+    id: "q_putting_off",
+    title: "What are you putting off by spending time on your phone?",
+    subtitle: "Select all that apply.",
+    options: ["Work/Career goals", "Health & Fitness", "Learning new skills", "Relationships", "Creative projects", "Other"],
   },
   {
     type: "question",
-    id: "q8_primary_goal",
-    title: "What is your goal?",
-    subtitle: "Pick the outcome you're aiming for.",
-    options: ["Reduce screen time", "Be more present", "Improve focus", "Get better sleep", "All of the above"],
+    id: "q_most_distracted",
+    title: "What keeps you most distracted?",
+    subtitle: "What's your biggest time sink?",
+    options: ["Social Media", "Games", "News/Doomscrolling", "Shopping", "Videos/Streaming", "Other"],
   },
   {
     type: "question",
-    id: "q9_ideal_screen_time",
-    title: "What is your ideal daily screen time?",
-    subtitle: "Your best guess is OK.",
-    options: ["Less than 1 hour", "1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours"],
+    id: "q_check_frequency",
+    title: "How many times per hour do you check your phone?",
+    subtitle: "Your best estimate.",
+    options: ["Less than once", "1-2 times", "3-5 times", "6-10 times", "More than 10 times"],
   },
   {
-    type: "realistic_target",
-    id: "realistic_target",
-  },
-  {
-    type: "screen_time_comparison",
-    id: "screen_time_comparison",
+    type: "time_showcase",
+    id: "time_showcase",
   },
   {
     type: "question",
-    id: "q2_activity",
-    title: "Which activity consumes most of your time?",
-    subtitle: "Let's get those apps Blokd.",
-    options: ["Social Media", "Games", "News", "Shopping", "Adult Sites"],
+    id: "q_pickup_reason",
+    title: "What is the primary reason you first pick up your phone?",
+    subtitle: "What triggers you to grab it?",
+    options: ["Spending some spare time", "Checking friends", "Boredom", "Habit", "Notifications", "Work/Productivity"],
   },
   {
-    type: "privacy",
-    id: "privacy",
+    type: "question",
+    id: "q_after_scrolling",
+    title: "After scrolling, how do you feel?",
+    subtitle: "Be honest about the emotional impact.",
+    options: ["Refreshed and happy", "Neutral", "Slightly anxious", "Guilty or regretful", "Drained and empty"],
   },
   {
-    type: "plan_ready",
-    id: "plan_ready",
+    type: "question",
+    id: "q_primary_goals",
+    title: "What are your primary goals?",
+    subtitle: "What matters most to you right now?",
+    options: ["Career advancement", "Better relationships", "Health & fitness", "Learning & growth", "Financial success", "Work-life balance"],
   },
   {
-    type: "plan_generating",
-    id: "plan_generating",
+    type: "pain_points",
+    id: "pain_points",
   },
   {
-    type: "plan_results",
-    id: "plan_results",
+    type: "lifespan_grid",
+    id: "lifespan_grid",
+  },
+  {
+    type: "money_wasted",
+    id: "money_wasted",
+  },
+  {
+    type: "solution_intro",
+    id: "solution_intro",
+  },
+  {
+    type: "question",
+    id: "q_tried_solutions",
+    title: "Have you tried any solutions for your screen time before?",
+    subtitle: "What have you attempted?",
+    options: ["iPhone's Screen Time", "Screen Time Apps", "Uninstalling apps", "Willpower alone", "None", "Multiple methods"],
+  },
+  {
+    type: "benefits",
+    id: "benefits",
+  },
+  {
+    type: "transformation_grid",
+    id: "transformation_grid",
+  },
+  {
+    type: "how_it_works",
+    id: "how_it_works",
+  },
+  {
+    type: "social_proof",
+    id: "social_proof",
+  },
+  {
+    type: "features",
+    id: "features",
+  },
+  {
+    type: "final_landing",
+    id: "final_landing",
   },
 ]
 
-export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
+export function SurveyFlow({ onComplete, onBack, variant = "control" }: SurveyFlowProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [isFading, setIsFading] = useState(false)
@@ -159,6 +184,8 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
       if (currentStepIndex < surveySteps.length - 1) {
         setCurrentStepIndex(currentStepIndex + 1)
       } else {
+        // If we're at the last step, go to final landing screen
+        // This is handled by the final landing screen component
         onComplete()
       }
       setIsFading(false)
@@ -226,7 +253,7 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
         className="flex-1 flex items-center justify-center p-6 pt-20 transition-opacity duration-200"
         style={{ opacity: isFading ? 0 : 1 }}
       >
-        <div className={`w-full ${currentStepData.type === "info" ? "max-w-6xl" : "max-w-2xl"}`}>
+        <div className={`w-full ${currentStepData.type === "info" || currentStepData.type === "final_landing" ? "max-w-6xl" : "max-w-2xl"}`}>
           {currentStepData.type === "question" && (
             <SurveyQuestion
               title={currentStepData.title || ""}
@@ -236,34 +263,66 @@ export function SurveyFlow({ onComplete, onBack }: SurveyFlowProps) {
               onAnswer={handleAnswer}
             />
           )}
-          {currentStepData.type === "info" && (
-            <InfoScreen
-              title={currentStepData.title || ""}
-              content={currentStepData.content || ""}
-              image={currentStepData.image || ""}
+          {currentStepData.type === "time_showcase" && (
+            <TimeShowcaseScreen
+              screenTime={answers.q_screen_time || "3-4 hours"}
+              distractionPercent={answers.q_distraction_percent || "50-75%"}
               onContinue={handleNext}
             />
           )}
-          {currentStepData.type === "impact_stats" && (
-            <ImpactStatsScreen screenTime={answers.q3_screen_time || "3-4 hours"} onContinue={handleNext} />
-          )}
-          {currentStepData.type === "savings_pitch" && (
-            <SavingsPitchScreen screenTime={answers.q3_screen_time || "3-4 hours"} onContinue={handleNext} />
-          )}
-          {currentStepData.type === "daily_pickups_chart" && <DailyPickupsChartScreen onContinue={handleNext} />}
-          {currentStepData.type === "realistic_target" && (
-            <RealisticTargetScreen
-              currentScreenTime={answers.q3_screen_time || "3-4 hours"}
-              idealScreenTime={answers.q9_ideal_screen_time || "1-2 hours"}
+          {currentStepData.type === "pain_points" && (
+            <PainPointsScreen
+              goals={answers.q_primary_goals || ""}
+              puttingOff={answers.q_putting_off || ""}
               onContinue={handleNext}
             />
           )}
-          {currentStepData.type === "screen_time_comparison" && <ScreenTimeComparisonScreen onContinue={handleNext} />}
-          {currentStepData.type === "privacy" && <PrivacyScreen onContinue={handleNext} />}
-          {currentStepData.type === "plan_ready" && <PlanReadyScreen onContinue={handleNext} />}
-          {currentStepData.type === "plan_generating" && <CustomPlanGeneratingScreen onComplete={handleNext} />}
-          {currentStepData.type === "plan_results" && (
-            <CustomPlanResultsScreen answers={answers} onContinue={onComplete} />
+          {currentStepData.type === "lifespan_grid" && (
+            <LifespanGridScreen
+              age={answers.q_age || "25 to 34"}
+              screenTime={answers.q_screen_time || "3-4 hours"}
+              distractionPercent={answers.q_distraction_percent || "50-75%"}
+              onContinue={handleNext}
+            />
+          )}
+          {currentStepData.type === "money_wasted" && (
+            <MoneyWastedScreen
+              screenTime={answers.q_screen_time || "3-4 hours"}
+              distractionPercent={answers.q_distraction_percent || "50-75%"}
+              hourValue={answers.q_hour_value || "$10"}
+              onContinue={handleNext}
+            />
+          )}
+          {currentStepData.type === "solution_intro" && (
+            <SolutionIntroScreen onContinue={handleNext} />
+          )}
+          {currentStepData.type === "benefits" && (
+            <BenefitsScreen onContinue={handleNext} />
+          )}
+          {currentStepData.type === "transformation_grid" && (
+            <TransformationGridScreen
+              screenTime={answers.q_screen_time || "3-4 hours"}
+              distractionPercent={answers.q_distraction_percent || "50-75%"}
+              onContinue={handleNext}
+            />
+          )}
+          {currentStepData.type === "how_it_works" && (
+            <HowItWorksScreen onContinue={handleNext} />
+          )}
+          {currentStepData.type === "social_proof" && (
+            <SocialProofScreen onContinue={handleNext} />
+          )}
+          {currentStepData.type === "features" && (
+            <FeaturesScreen onContinue={handleNext} />
+          )}
+          {currentStepData.type === "final_landing" && (
+            <FinalLandingScreen
+              screenTime={answers.q_screen_time || "3-4 hours"}
+              distractionPercent={answers.q_distraction_percent || "50-75%"}
+              hourValue={answers.q_hour_value || "$10"}
+              variant={variant}
+              onComplete={onComplete}
+            />
           )}
         </div>
       </div>

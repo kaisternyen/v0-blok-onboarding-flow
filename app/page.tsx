@@ -86,7 +86,13 @@ export default function OnboardingPage() {
     <div className="min-h-screen blok-gradient">
       {currentStep === "welcome" && <WelcomeScreen onContinue={handleContinue} />}
 
-      {currentStep === "survey" && <SurveyFlow onComplete={handleSurveyComplete} onBack={handleBackToWelcome} />}
+      {currentStep === "survey" && (
+        <SurveyFlow 
+          onComplete={handleSurveyComplete} 
+          onBack={handleBackToWelcome}
+          variant={abTestVariant}
+        />
+      )}
 
       {currentStep === "purchase" && (
         <PurchaseScreen variant={abTestVariant} onComplete={handlePurchaseComplete} onBack={handleBackToWelcome} />
