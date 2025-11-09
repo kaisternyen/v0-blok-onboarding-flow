@@ -16,12 +16,15 @@ interface FinalLandingScreenProps {
 
 // Parse screen time to get hours
 function parseScreenTime(screenTime: string): number {
+  if (screenTime.toLowerCase().includes("less than") || screenTime.toLowerCase().includes("under")) {
+    return 1
+  }
+  if (screenTime.toLowerCase().includes("more than 8")) {
+    return 10
+  }
   const match = screenTime.match(/(\d+)-(\d+)/)
   if (match) {
     return Number.parseInt(match[2])
-  }
-  if (screenTime.toLowerCase().includes("less than") || screenTime.toLowerCase().includes("under")) {
-    return 1
   }
   return 4
 }
@@ -148,14 +151,23 @@ export function FinalLandingScreen({
                 </p>
                 <p className="text-muted-foreground">saved per month</p>
               </div>
-              <div className="text-4xl font-bold text-green-400 tabular-nums">
-                ${animatedSavings.toLocaleString()}
+              <div className="space-y-3">
+                <div className="flex items-center justify-center gap-3">
+                  <span className="text-3xl md:text-4xl text-muted-foreground line-through tabular-nums">
+                    ${animatedSavings.toLocaleString()}/month
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <div className="text-5xl md:text-6xl font-bold text-green-400 tabular-nums">
+                    ${variant === "experiment" ? "59.99" : "59.99"}
+                  </div>
+                  <p className="text-lg text-foreground font-semibold">
+                    {variant === "experiment" ? "one-time" : "per year"}
+                  </p>
+                </div>
               </div>
-              <p className="text-muted-foreground">
-                potential value per month
-              </p>
               <p className="text-sm text-muted-foreground pt-4 border-t border-border">
-                Based on {hoursSavedPerMonth} hours × ${hourlyValue}/hour
+                Based on {hoursSavedPerMonth} hours × ${hourlyValue}/hour = ${animatedSavings.toLocaleString()}/month value
               </p>
             </div>
 
