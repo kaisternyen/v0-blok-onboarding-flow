@@ -65,25 +65,22 @@ function generatePainPoints(goals: string, puttingOff: string): string[] {
 const icons = [Target, Heart, Briefcase, Users, TrendingUp]
 
 export function PainPointsScreen({ goals, puttingOff, onContinue }: PainPointsScreenProps) {
-  const [showContent, setShowContent] = useState(false)
   const painPoints = generatePainPoints(goals, puttingOff)
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowContent(true)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6 space-y-8">
+    <motion.div 
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6 space-y-8"
+    >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, delay: 0.2 }}
         className="space-y-4"
       >
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           The real cost of distraction
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -91,37 +88,32 @@ export function PainPointsScreen({ goals, puttingOff, onContinue }: PainPointsSc
         </p>
       </motion.div>
 
-      {showContent && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-full max-w-2xl space-y-4"
-        >
-          {painPoints.map((point, index) => {
-            const Icon = icons[index % icons.length]
-            return (
-              <motion.div
-                key={point}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 + index * 0.2 }}
-                className="flex items-center gap-4 p-6 bg-card/50 rounded-xl border border-border text-left"
-              >
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-red-400" />
-                </div>
-                <p className="text-lg font-medium text-foreground flex-1">{point}</p>
-              </motion.div>
-            )
-          })}
-        </motion.div>
-      )}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, delay: 0.5 }}
+        className="w-full max-w-2xl space-y-4"
+      >
+        {painPoints.map((point, index) => {
+          const Icon = icons[index % icons.length]
+          return (
+            <div
+              key={point}
+              className="flex items-center gap-4 p-6 bg-card/50 rounded-xl border border-border text-left"
+            >
+              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center">
+                <Icon className="w-6 h-6 text-red-400" />
+              </div>
+              <p className="text-lg font-medium text-foreground flex-1">{point}</p>
+            </div>
+          )
+        })}
+      </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: showContent ? 1 : 0, y: showContent ? 0 : 10 }}
-        transition={{ duration: 0.6, delay: 1.5 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, delay: 0.7 }}
       >
         <Button
           onClick={onContinue}
@@ -131,7 +123,7 @@ export function PainPointsScreen({ goals, puttingOff, onContinue }: PainPointsSc
           Continue
         </Button>
       </motion.div>
-    </div>
+    </motion.div>
   )
 }
 

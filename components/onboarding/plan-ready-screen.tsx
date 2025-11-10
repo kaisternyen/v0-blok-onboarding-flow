@@ -15,7 +15,7 @@ export function PlanReadyScreen({ onContinue }: PlanReadyScreenProps) {
           <Check className="w-8 h-8 text-black stroke-[3]" />
         </div>
 
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">
           Time to generate your custom plan!
         </h1>
       </div>

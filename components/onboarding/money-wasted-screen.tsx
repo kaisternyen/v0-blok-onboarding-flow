@@ -105,7 +105,7 @@ export function MoneyWastedScreen({ screenTime, distractionPercent, hourValue, o
         transition={{ duration: 0.6 }}
         className="space-y-4"
       >
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           The financial impact
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">

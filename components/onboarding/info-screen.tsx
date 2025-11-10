@@ -18,7 +18,7 @@ export function InfoScreen({ title, content, image, onContinue }: InfoScreenProp
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-balance">{title}</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground text-balance">{title}</h2>
         <p className="text-base text-muted-foreground max-w-lg mx-auto text-pretty">{content}</p>
       </div>
 

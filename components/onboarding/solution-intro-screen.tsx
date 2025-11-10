@@ -36,7 +36,7 @@ export function SolutionIntroScreen({ onContinue }: SolutionIntroScreenProps) {
         transition={{ duration: 0.6 }}
         className="space-y-6"
       >
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           Thankfully, we can help you solve these problems.
         </h2>
       </motion.div>

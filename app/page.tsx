@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { WelcomeScreen } from "@/components/onboarding/welcome-screen"
+import { IntroScreen } from "@/components/onboarding/intro-screen"
 import { SurveyFlow } from "@/components/onboarding/survey-flow"
 import { PurchaseScreen } from "@/components/onboarding/purchase-screen"
 import { OrderConfirmation } from "@/components/onboarding/order-confirmation"
@@ -67,6 +68,10 @@ export default function OnboardingPage() {
   }, [currentStep, abTestVariant])
 
   const handleContinue = () => {
+    setCurrentStep("intro")
+  }
+
+  const handleIntroComplete = () => {
     setCurrentStep("survey")
   }
 
@@ -85,6 +90,8 @@ export default function OnboardingPage() {
   return (
     <div className="min-h-screen blok-gradient">
       {currentStep === "welcome" && <WelcomeScreen onContinue={handleContinue} />}
+
+      {currentStep === "intro" && <IntroScreen onContinue={handleIntroComplete} onBack={handleBackToWelcome} />}
 
       {currentStep === "survey" && (
         <SurveyFlow 

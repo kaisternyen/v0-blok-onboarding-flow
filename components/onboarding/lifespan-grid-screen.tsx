@@ -56,9 +56,6 @@ function parseDistractionPercent(percent: string): number {
 const AVERAGE_LIFESPAN = 79
 
 export function LifespanGridScreen({ age, screenTime, distractionPercent, onContinue }: LifespanGridScreenProps) {
-  const [showGrid, setShowGrid] = useState(false)
-  const [highlightedYears, setHighlightedYears] = useState<number[]>([])
-
   const userAge = parseAge(age)
   const dailyHours = parseScreenTime(screenTime)
   const distractionPct = parseDistractionPercent(distractionPercent)
@@ -66,120 +63,76 @@ export function LifespanGridScreen({ age, screenTime, distractionPercent, onCont
 
   // Calculate years wasted on distractions
   const yearsWasted = Math.round((distractionHours / 24) * (AVERAGE_LIFESPAN - userAge))
-  const remainingYears = AVERAGE_LIFESPAN - userAge
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowGrid(true)
-      // Highlight years that will be wasted
-      const yearsToHighlight: number[] = []
-      for (let i = 0; i < Math.min(yearsWasted, remainingYears); i++) {
-        yearsToHighlight.push(userAge + i)
-      }
-      setHighlightedYears(yearsToHighlight)
-    }, 500)
-
-    return () => clearTimeout(timer)
-  }, [yearsWasted, userAge, remainingYears])
-
+  
   // Create grid of years
   const totalYears = AVERAGE_LIFESPAN
   const yearsPerRow = 10
-  const rows = Math.ceil(totalYears / yearsPerRow)
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="space-y-4"
-      >
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+    <motion.div 
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6 space-y-8"
+    >
+      <div className="space-y-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           This is your life in years
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           Each square represents one year. Based on your current habits, you'll spend approximately{" "}
           <span className="font-bold text-red-400">{yearsWasted} years</span> on distractions.
         </p>
-      </motion.div>
+      </div>
 
-      {showGrid && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="w-full max-w-4xl"
-        >
-          <div className="grid grid-cols-10 gap-1.5 sm:gap-2 p-4 bg-card/50 rounded-xl border border-border">
-            {Array.from({ length: totalYears }, (_, i) => {
-              const year = i + 1
-              const isWasted = year > userAge && year <= userAge + yearsWasted
-              const isPast = year <= userAge
-              const isFuture = year > userAge + yearsWasted
+      <div className="w-full max-w-4xl space-y-6">
+        <div className="grid grid-cols-10 gap-1.5 sm:gap-2 p-4 bg-card/50 rounded-xl border border-border">
+          {Array.from({ length: totalYears }, (_, i) => {
+            const year = i + 1
+            const isWasted = year > userAge && year <= userAge + yearsWasted
+            const isPast = year <= userAge
 
-              return (
-                <motion.div
-                  key={year}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ 
-                    opacity: 1, 
-                    scale: 1,
-                    backgroundColor: isWasted 
-                      ? "rgb(239 68 68)" 
-                      : isPast 
-                      ? "rgb(107 114 128)" 
-                      : "rgb(59 130 246)"
-                  }}
-                  transition={{ 
-                    duration: 0.3, 
-                    delay: (i % yearsPerRow) * 0.02 + Math.floor(i / yearsPerRow) * 0.05 
-                  }}
-                  className={`
-                    aspect-square rounded-md text-[8px] sm:text-xs font-medium
-                    flex items-center justify-center
-                    ${isWasted ? "bg-red-500 text-white" : isPast ? "bg-gray-500 text-white" : "bg-blue-500 text-white"}
-                    ${year === userAge ? "ring-2 ring-yellow-400 ring-offset-1" : ""}
-                  `}
-                  title={`Year ${year}${year === userAge ? " (Current Age)" : ""}${isWasted ? " (Wasted)" : ""}`}
-                >
-                  {year === userAge ? "You" : ""}
-                </motion.div>
-              )
-            })}
+            return (
+              <div
+                key={year}
+                className={`
+                  aspect-square rounded-md text-[8px] sm:text-xs font-medium
+                  flex items-center justify-center
+                  ${isWasted ? "bg-red-500 text-white" : isPast ? "bg-gray-500 text-white" : "bg-blue-500 text-white"}
+                  ${year === userAge ? "ring-2 ring-yellow-400 ring-offset-1" : ""}
+                `}
+                title={`Year ${year}${year === userAge ? " (Current Age)" : ""}${isWasted ? " (Wasted)" : ""}`}
+              >
+                {year === userAge ? "You" : ""}
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-sm">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-md bg-gray-500"></div>
+            <span className="text-muted-foreground">Past</span>
           </div>
-
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-6 text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded-md bg-gray-500"></div>
-              <span className="text-muted-foreground">Past</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded-md bg-red-500"></div>
-              <span className="text-muted-foreground">Wasted on distractions</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded-md bg-blue-500"></div>
-              <span className="text-muted-foreground">Remaining</span>
-            </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-md bg-red-500"></div>
+            <span className="text-muted-foreground">Wasted on distractions</span>
           </div>
-        </motion.div>
-      )}
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-md bg-blue-500"></div>
+            <span className="text-muted-foreground">Remaining</span>
+          </div>
+        </div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: showGrid ? 1 : 0, y: showGrid ? 0 : 10 }}
-        transition={{ duration: 0.6, delay: 1 }}
+      <Button
+        onClick={onContinue}
+        className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
+        size="lg"
       >
-        <Button
-          onClick={onContinue}
-          className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
-          size="lg"
-        >
-          Continue
-        </Button>
-      </motion.div>
-    </div>
+        Continue
+      </Button>
+    </motion.div>
   )
 }
 

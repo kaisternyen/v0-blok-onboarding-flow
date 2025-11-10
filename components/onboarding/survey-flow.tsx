@@ -7,6 +7,9 @@ import { ChevronLeft } from "lucide-react"
 import { SurveyQuestion } from "./survey-question"
 import { InfoScreen } from "./info-screen"
 import { TimeShowcaseScreen } from "./time-showcase-screen"
+import { GeneratingResultsScreen } from "./generating-results-screen"
+import { GoodBadNewsScreen } from "./good-bad-news-screen"
+import { BadNewsScreen } from "./bad-news-screen"
 import { PainPointsScreen } from "./pain-points-screen"
 import { LifespanGridScreen } from "./lifespan-grid-screen"
 import { MoneyWastedScreen } from "./money-wasted-screen"
@@ -36,84 +39,92 @@ const surveySteps = [
   {
     type: "question",
     id: "q_screen_time",
-    title: "What's your daily screen time?",
-    subtitle: "Your best guess is OK.",
+    title: "On average, how much time do you spend looking at your phone each day?",
+    subtitle: "Your best guess for total daily screen time.",
     options: ["Less than 1 hour", "1-2 hours", "3-4 hours", "5-6 hours", "7-8 hours", "More than 8 hours"],
+  },
+  {
+    type: "question",
+    id: "q_distraction_percent",
+    title: "What percent of your screen time do you actually consider useful or productive?",
+    subtitle: "Meaningful work, genuine learning, or intentional connection counts as useful.",
+    options: ["Less than 10% is useful", "10-25% is useful", "25-50% is useful", "50-75% is useful", "More than 75% is useful"],
   },
   {
     type: "question",
     id: "q_hour_value",
     title: "How much do you value your hour?",
-    subtitle: "What is one hour of your time worth to you?",
+    subtitle: "What is one hour of your focused, productive time truly worth to you?",
     options: ["$5", "$10", "$25", "$50", "$100", "More than $100"],
   },
   {
     type: "question",
-    id: "q_distraction_percent",
-    title: "What percent of that screen time is \"distraction content\"?",
-    subtitle: "Social media, doomscrolling, feeds, aimless videos",
-    options: ["Less than 25%", "25-50%", "50-75%", "75-90%", "More than 90%"],
-  },
-  {
-    type: "question",
     id: "q_goals_blocked",
-    title: "Do you feel like spending time on your phone is stopping you from reaching some goals?",
-    subtitle: "Be honest with yourself.",
-    options: ["Yes, definitely", "Sometimes", "Not really", "No"],
+    title: "How often does your phone make you feel guilty about your goals?",
+    subtitle: "Be honest: how frequently do you feel self-sabotage or guilt after checking your phone?",
+    options: ["Always (My goals are blocked by my phone)", "Often", "Sometimes", "Never"],
   },
   {
     type: "question",
     id: "q_putting_off",
-    title: "What are you putting off by spending time on your phone?",
-    subtitle: "Select all that apply.",
-    options: ["Work/Career goals", "Health & Fitness", "Learning new skills", "Relationships", "Creative projects", "Other"],
+    title: "Which part of your life is being eroded by your phone habit?",
+    subtitle: "Select the area that has suffered the most negative impact.",
+    options: ["Work/Career goals", "Health & Fitness", "Learning new skills", "Relationships/Presence", "Creative projects", "Other"],
   },
   {
     type: "question",
     id: "q_most_distracted",
-    title: "What keeps you most distracted?",
-    subtitle: "What's your biggest time sink?",
-    options: ["Social Media", "Games", "News/Doomscrolling", "Shopping", "Videos/Streaming", "Other"],
+    title: "What single app or content category is your biggest willpower challenge?",
+    subtitle: "The one app you feel most compelled to check.",
+    options: ["Social Media (TikTok, IG, X)", "Games", "News/Doomscrolling", "Videos/Streaming (YouTube, Netflix)", "Shopping", "Other"],
   },
   {
     type: "question",
     id: "q_check_frequency",
-    title: "How many times per hour do you check your phone?",
-    subtitle: "Your best estimate.",
-    options: ["Less than once", "1-2 times", "3-5 times", "6-10 times", "More than 10 times"],
-  },
-  {
-    type: "time_showcase",
-    id: "time_showcase",
+    title: "How often is your focus broken by the urge to check your phone?",
+    subtitle: "Estimate the number of times your deep concentration is broken.",
+    options: ["Less than once per hour", "1-2 times per hour", "3-5 times per hour", "6-10 times per hour", "More than 10 times per hour"],
   },
   {
     type: "question",
     id: "q_pickup_reason",
     title: "What is the primary reason you first pick up your phone?",
-    subtitle: "What triggers you to grab it?",
-    options: ["Spending some spare time", "Checking friends", "Boredom", "Habit", "Notifications", "Work/Productivity"],
+    subtitle: "What emotional or mental state triggers the action?",
+    options: ["Spending some spare time", "Checking friends", "Boredom", "Habit/Muscle Memory", "Notifications/Alerts", "Work/Productivity"],
   },
   {
     type: "question",
     id: "q_after_scrolling",
-    title: "After scrolling, how do you feel?",
-    subtitle: "Be honest about the emotional impact.",
-    options: ["Refreshed and happy", "Neutral", "Slightly anxious", "Guilty or regretful", "Drained and empty"],
+    title: "After scrolling, how do you truly feel?",
+    subtitle: "Be brutally honest about the emotional aftermath.",
+    options: ["Refreshed and happy", "Neutral/Unchanged", "Slightly anxious", "Guilty or regretful", "Drained and empty"],
   },
   {
     type: "question",
     id: "q_primary_goals",
-    title: "What are your primary goals?",
-    subtitle: "What matters most to you right now?",
-    options: ["Career advancement", "Better relationships", "Health & fitness", "Learning & growth", "Financial success", "Work-life balance"],
+    title: "What is your single most important life goal right now?",
+    subtitle: "Select the core priority that matters most to your future.",
+    options: ["Career advancement", "Better relationships/Presence", "Health & fitness", "Learning & growth", "Financial success", "Work-life balance"],
   },
   {
-    type: "pain_points",
-    id: "pain_points",
+    type: "generating_results",
+    id: "generating_results",
+  },
+  {
+    type: "good_bad_news",
+    id: "good_bad_news",
+  },
+  {
+    type: "bad_news",
+    id: "bad_news",
   },
   {
     type: "lifespan_grid",
     id: "lifespan_grid",
+  },
+  {
+    type: "pain_points",
+    id: "pain_points",
   },
   {
     type: "money_wasted",
@@ -250,8 +261,10 @@ export function SurveyFlow({ onComplete, onBack, variant = "control" }: SurveyFl
 
       {/* Content with fade transition */}
       <div
-        className="flex-1 flex items-center justify-center p-6 pt-20 transition-opacity duration-200"
-        style={{ opacity: isFading ? 0 : 1 }}
+        className="flex-1 flex items-center justify-center p-6 pt-20 transition-opacity duration-300 ease-out"
+        style={{ 
+          opacity: isFading ? 0 : 1
+        }}
       >
         <div className={`w-full ${currentStepData.type === "info" || currentStepData.type === "final_landing" ? "max-w-6xl" : "max-w-2xl"}`}>
           {currentStepData.type === "question" && (
@@ -267,6 +280,24 @@ export function SurveyFlow({ onComplete, onBack, variant = "control" }: SurveyFl
             <TimeShowcaseScreen
               screenTime={answers.q_screen_time || "3-4 hours"}
               distractionPercent={answers.q_distraction_percent || "50-75%"}
+              onContinue={handleNext}
+            />
+          )}
+          {currentStepData.type === "generating_results" && (
+            <GeneratingResultsScreen
+              onComplete={handleNext}
+            />
+          )}
+          {currentStepData.type === "good_bad_news" && (
+            <GoodBadNewsScreen
+              onComplete={handleNext}
+            />
+          )}
+          {currentStepData.type === "bad_news" && (
+            <BadNewsScreen
+              screenTime={answers.q_screen_time || "3-4 hours"}
+              distractionPercent={answers.q_distraction_percent || "50-75%"}
+              age={answers.q_age || "25 to 34"}
               onContinue={handleNext}
             />
           )}

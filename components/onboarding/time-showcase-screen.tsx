@@ -49,91 +49,61 @@ const skills = [
 ]
 
 export function TimeShowcaseScreen({ screenTime, distractionPercent, onContinue }: TimeShowcaseScreenProps) {
-  const [showContent, setShowContent] = useState(false)
-
   const dailyHours = parseScreenTime(screenTime)
   const distractionPct = parseDistractionPercent(distractionPercent)
   const distractionHours = (dailyHours * distractionPct) / 100
   const monthlyHours = distractionHours * 30
   const yearlyHours = distractionHours * 365
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowContent(true)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6 space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="space-y-4"
-      >
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+    <motion.div 
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-center justify-center min-h-[70vh] text-center px-4 sm:px-6 space-y-8"
+    >
+      <div className="space-y-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground">
           What you could do with this time
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           With <span className="font-bold text-blue-400">{Math.round(monthlyHours)} hours</span> saved per month, 
           you could:
         </p>
-      </motion.div>
+      </div>
 
-      {showContent && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-full max-w-3xl"
-        >
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon
-              return (
-                <motion.div
-                  key={skill.text}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
-                  className="flex flex-col items-center justify-center p-6 bg-card/50 rounded-xl border border-border hover:border-primary/60 transition-all"
-                >
-                  <Icon className="w-8 h-8 mb-3 text-primary" />
-                  <p className="text-sm font-medium text-foreground text-center">{skill.text}</p>
-                </motion.div>
-              )
-            })}
-          </div>
+      <div className="w-full max-w-3xl space-y-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {skills.map((skill) => {
+            const Icon = skill.icon
+            return (
+              <div
+                key={skill.text}
+                className="flex flex-col items-center justify-center p-6 bg-card/50 rounded-xl border border-border hover:border-primary/60 transition-all"
+              >
+                <Icon className="w-8 h-8 mb-3 text-primary" />
+                <p className="text-sm font-medium text-foreground text-center">{skill.text}</p>
+              </div>
+            )
+          })}
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            className="mt-8 p-6 bg-card/50 rounded-xl border border-border"
-          >
-            <p className="text-lg text-muted-foreground">
-              That's <span className="font-bold text-foreground">{Math.round(yearlyHours)} hours</span> per year 
-              you could invest in yourself.
-            </p>
-          </motion.div>
-        </motion.div>
-      )}
+        <div className="p-6 bg-card/50 rounded-xl border border-border">
+          <p className="text-lg text-muted-foreground">
+            That's <span className="font-bold text-foreground">{Math.round(yearlyHours)} hours</span> per year 
+            you could invest in yourself.
+          </p>
+        </div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: showContent ? 1 : 0, y: showContent ? 0 : 10 }}
-        transition={{ duration: 0.6, delay: 1.5 }}
+      <Button
+        onClick={onContinue}
+        className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
+        size="lg"
       >
-        <Button
-          onClick={onContinue}
-          className="w-full max-w-md h-14 text-lg font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90"
-          size="lg"
-        >
-          Continue
-        </Button>
-      </motion.div>
-    </div>
+        Continue
+      </Button>
+    </motion.div>
   )
 }
 
